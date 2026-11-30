@@ -148,6 +148,9 @@
   footer h4{color:#fff;font-weight:900;margin-bottom:12px}
   .foot-links{display:grid;gap:8px;font-weight:700;font-size:14px}
   .foot-links a:hover{color:#fff}
+  .social{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+  .social a{background:rgba(255,255,255,.08);color:#fff;font-weight:800;font-size:14px;padding:8px 14px;border-radius:999px;transition:background .15s}
+  .social a:hover{background:rgba(255,255,255,.18)}
   .copy{border-top:1px solid rgba(255,255,255,.1);margin-top:36px;padding-top:22px;font-size:14px;font-weight:700}
 
   .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}
@@ -255,6 +258,7 @@
       <div style="max-width:320px">
         <a href="#" class="logo"><div class="mark">TS</div>TuncerStudio Games</a>
         <p style="margin-top:14px;font-weight:600" data-i="footText"></p>
+        <div class="social"><a href="https://www.youtube.com/@TuncerStudio" target="_blank" rel="noopener me">YouTube</a><a href="https://www.tiktok.com/@tuncer.studio" target="_blank" rel="noopener me">TikTok</a><a href="https://www.instagram.com/tuncer_studio" target="_blank" rel="noopener me">Instagram</a></div>
       </div>
       <div><h4 data-i="footGames"></h4><div class="foot-links" id="footGames"></div></div>
       <div><h4 data-i="footPrivacy"></h4><div class="foot-links" id="footPrivacy"></div></div>
@@ -295,7 +299,7 @@ const GAMES = [
     desc:{tr:"Her gün tek bir karar ver, köyünü krallığa dönüştür. Yüzlerce olay, binalar, ordu ve komşu krallıklar.",
           en:"Make one decision a day and grow your village into a kingdom. Hundreds of events, buildings, armies and neighbors."}},
   { name:"Banners of Iron", img:"img/bannersofiron.png", contain:true, color:"#b3262f", bg:"linear-gradient(140deg,#ff8a7a,#8e1b2a)", live:false, langs:2,
-    play:"", privacy:"",
+    play:"", privacy:"https://erenfrt.github.io/banners-of-iron/",
     genre:{tr:"Orta Çağ strateji",en:"Medieval strategy"},
     desc:{tr:"Kaleni kur, piyade, okçu ve süvarilerden ordunu topla, kahramanlarını geliştir ve krallıkta zirveye yüksel.",
           en:"Build your castle, raise infantry, archers and cavalry, level up your heroes and rise to the top."}},
