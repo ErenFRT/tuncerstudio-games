@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TuncerStudio Games</title>
+<meta name="description" content="TuncerStudio Games — Word Vials, Letter Harbor, Deep Gold, Nope Door, Tiny Kingdom ve Banners of Iron.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23141a2e'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23f2b84b' font-family='Arial' font-weight='bold'>TS</text></svg>">
+<style>
+  :root{
+    --bg:#0c1020; --bg2:#141a2e; --card:#182039; --line:#263153;
+    --text:#eef1f8; --muted:#9aa5c3; --gold:#f2b84b; --gold2:#ffd98a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+  /* Üst menü */
+  header{position:sticky;top:0;z-index:10;background:rgba(12,16,32,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:.3px}
+  .logo .mark{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--gold),#c97f1a);display:grid;place-items:center;color:#1a1204;font-size:15px;font-weight:900}
+  .logo span b{color:var(--gold)}
+  .menu{display:flex;align-items:center;gap:22px;font-size:15px;color:var(--muted)}
+  .menu a:hover{color:var(--text)}
+  .lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+  .lang button{background:none;border:0;color:var(--muted);padding:5px 11px;font-weight:700;cursor:pointer;font-size:13px}
+  .lang button.on{background:var(--gold);color:#1a1204}
+  @media(max-width:640px){.menu a{display:none}.btn-ghost{margin:10px 0 0}}
+
+  /* Giriş */
+  .hero{position:relative;overflow:hidden;padding:96px 0 80px;text-align:center}
+  .hero::before{content:"";position:absolute;inset:-40% -10% auto;height:520px;background:radial-gradient(closest-side,rgba(242,184,75,.22),transparent);pointer-events:none}
+  .hero h1{position:relative;font-size:clamp(34px,6vw,60px);line-height:1.1;font-weight:900;letter-spacing:-.5px}
+  .hero h1 b{background:linear-gradient(90deg,var(--gold),var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{position:relative;max-width:620px;margin:18px auto 30px;color:var(--muted);font-size:18px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:12px;font-weight:700;font-size:15px;transition:transform .15s,background .15s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-gold{background:var(--gold);color:#1a1204}
+  .btn-ghost{border:1px solid var(--line);color:var(--text);margin-left:8px}
+  .stats{position:relative;display:flex;justify-content:center;gap:40px;margin-top:52px;flex-wrap:wrap}
+  .stats div{text-align:center}
+  .stats strong{display:block;font-size:30px;color:var(--gold)}
+  .stats span{color:var(--muted);font-size:14px}
+
+  /* Oyunlar */
+  section{padding:70px 0}
+  .title{text-align:center;margin-bottom:40px}
+  .title h2{font-size:32px;font-weight:800}
+  .title p{color:var(--muted);margin-top:6px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px}
+  .game{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
+  .game:hover{transform:translateY(-4px);border-color:#3a4775}
+  .cover{height:150px;display:grid;place-items:center;font-size:64px;position:relative}
+  .badge{position:absolute;top:12px;left:12px;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;letter-spacing:.3px}
+  .badge.live{background:#1f8f4e;color:#eafff2}
+  .badge.soon{background:#2b3560;color:#c9d2f5}
+  .body{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+  .body h3{font-size:21px;font-weight:800}
+  .genre{color:var(--gold);font-size:13px;font-weight:700;margin:2px 0 10px}
+  .body p{color:var(--muted);font-size:15px;flex:1}
+  .meta{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 16px}
+  .meta span{font-size:12px;background:var(--bg2);border:1px solid var(--line);padding:3px 9px;border-radius:8px;color:#c4cce6}
+  .actions{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .play{display:inline-flex;align-items:center;gap:8px;background:#000;border:1px solid #3a3a3a;border-radius:10px;padding:7px 14px;font-size:13px;line-height:1.15}
+  .play svg{width:20px;height:20px}
+  .play small{display:block;font-size:10px;color:#bbb}
+  .play b{font-size:15px}
+  .play:hover{border-color:var(--gold)}
+  .soon-btn{color:var(--muted);font-size:14px;font-weight:600}
+  .privacy{font-size:13px;color:var(--muted);text-decoration:underline}
+  .privacy:hover{color:var(--text)}
+
+  /* Hakkında & iletişim */
+  .about{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .about-in{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+  .about h2{font-size:30px;font-weight:800;margin-bottom:12px}
+  .about p{color:var(--muted);margin-bottom:10px}
+  .contact{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px}
+  .contact h3{font-size:20px;margin-bottom:6px}
+  .contact p{color:var(--muted);font-size:15px;margin-bottom:16px}
+  .mail{display:inline-flex;align-items:center;gap:10px;font-weight:700;color:var(--gold);font-size:17px;word-break:break-all}
+  @media(max-width:800px){.about-in{grid-template-columns:1fr}}
+
+  footer{padding:36px 0;color:var(--muted);font-size:14px}
+  .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  .foot-links{display:flex;gap:14px;flex-wrap:wrap}
+  .foot-links a:hover{color:var(--text)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="logo"><div class="mark">TS</div><span>TuncerStudio <b>Games</b></span></a>
+    <nav class="menu">
+      <a href="#oyunlar" data-i="navGames"></a>
+      <a href="#hakkinda" data-i="navAbout"></a>
+      <a href="#iletisim" data-i="navContact"></a>
+      <div class="lang"><button data-l="tr">TR</button><button data-l="en">EN</button></div>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <h1 data-i="heroTitle"></h1>
+    <p data-i="heroText"></p>
+    <a href="#oyunlar" class="btn btn-gold" data-i="heroBtn"></a>
+    <a href="https://play.google.com/store/apps/developer?id=Tuncer+Studio" target="_blank" rel="noopener" class="btn btn-ghost" data-i="heroBtn2"></a>
+    <div class="stats">
+      <div><strong>6</strong><span data-i="statGames"></span></div>
+      <div><strong>3</strong><span data-i="statLive"></span></div>
+      <div><strong>13</strong><span data-i="statLang"></span></div>
+    </div>
+  </div>
+</div>
+
+<section id="oyunlar">
+  <div class="wrap">
+    <div class="title"><h2 data-i="gamesTitle"></h2><p data-i="gamesSub"></p></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="about" id="hakkinda">
+  <div class="wrap about-in">
+    <div>
+      <h2 data-i="aboutTitle"></h2>
+      <p data-i="about1"></p>
+      <p data-i="about2"></p>
+    </div>
+    <div class="contact" id="iletisim">
+      <h3 data-i="contactTitle"></h3>
+      <p data-i="contactText"></p>
+      <a class="mail" href="mailto:tuncerstudio@gmail.com">✉ tuncerstudio@gmail.com</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div>© <span id="yr"></span> TuncerStudio Games</div>
+    <div class="foot-links" id="footLinks"></div>
+  </div>
+</footer>
+
+<script>
+/* ======= OYUN LİSTESİ — yeni oyun eklemek için buraya bir satır ekle ======= */
+const GAMES = [
+  { name:"Word Vials", icon:"🧪", bg:"linear-gradient(135deg,#3b2a8f,#8a3fd1)", live:true, langs:13,
+    play:"https://play.google.com/store/apps/details?id=com.tuncerstudio.wordvials",
+    privacy:"https://erenfrt.github.io/WordVials-privacy/",
+    genre:{tr:"Tüp sıralama + kelime bulmaca",en:"Tube sort + word puzzle"},
+    desc:{tr:"Renkli tüplerdeki karışık harfleri yer değiştirerek gizli kelimeleri bul. Günlük bulmacalar, temalar, sezon etkinlikleri ve kendi sözlüğün.",
+          en:"Move mixed letters between colorful tubes to reveal hidden words. Daily puzzles, themes, seasonal events and your own dictionary."}},
+  { name:"Letter Harbor", icon:"⚓", bg:"linear-gradient(135deg,#0d4f7a,#1aa0c8)", live:true, langs:7,
+    play:"https://play.google.com/store/apps/details?id=com.tuncerstudio.letterharbor",
+    privacy:"https://erenfrt.github.io/deepgold-privacy/letter-harbor.html",
+    genre:{tr:"Kelime bulmaca",en:"Word puzzle"},
+    desc:{tr:"Harfleri birleştir, bulmacaları çöz ve İstanbul'dan başlayarak limandan limana yelken aç.",
+          en:"Connect letters, solve puzzles and sail from harbor to harbor, starting in Istanbul."}},
+  { name:"Deep Gold: Idle Mining", icon:"⛏️", bg:"linear-gradient(135deg,#5a3a0c,#d49a2a)", live:true, langs:4,
+    play:"https://play.google.com/store/apps/details?id=com.tuncerstudio.deepgold",
+    privacy:"https://erenfrt.github.io/deepgold-privacy/",
+    genre:{tr:"Idle madencilik",en:"Idle mining"},
+    desc:{tr:"Derinlere kaz, altın ve elmas topla, madenci tut, yeni maden bölgelerini aç. Oyunda değilken bile kazanmaya devam et. Reklamsız.",
+          en:"Dig deeper, collect gold and diamonds, hire miners and unlock new mining zones. Keep earning while offline. Ad-free."}},
+  { name:"Nope Door", icon:"🚪", bg:"linear-gradient(135deg,#7a1630,#e0475f)", live:false, langs:12,
+    play:"", privacy:"https://erenfrt.github.io/nope-door/",
+    genre:{tr:"Trol platform",en:"Troll platformer"},
+    desc:{tr:"Tek amacın kapıya dokunmak. Ama kapı kaçıyor, laf sokuyor ve her bölümde yeni bir numara çekiyor. Telefonu salla, eğ, ters çevir!",
+          en:"Your only goal is to touch the door. But it runs away, talks back and pulls a new trick every level. Shake, tilt and flip your phone!"}},
+  { name:"Tiny Kingdom: One Decision", icon:"👑", bg:"linear-gradient(135deg,#1d5a32,#4fae5c)", live:false, langs:9,
+    play:"", privacy:"https://erenfrt.github.io/tiny-kingdom/",
+    genre:{tr:"Krallık stratejisi",en:"Kingdom strategy"},
+    desc:{tr:"Her gün tek bir karar ver, köyünü krallığa dönüştür. Yüzlerce olay, binalar, ordu ve komşu krallıklarla diplomasi.",
+          en:"Make one decision a day and grow your village into a kingdom. Hundreds of events, buildings, armies and diplomacy with neighbors."}},
+  { name:"Banners of Iron", icon:"🏰", bg:"linear-gradient(135deg,#2a2f45,#6b7391)", live:false, langs:2,
+    play:"", privacy:"",
+    genre:{tr:"Orta Çağ strateji",en:"Medieval strategy"},
+    desc:{tr:"Kaleni kur, piyade, okçu ve süvarilerden ordunu topla, kahramanlarını geliştir ve krallıkta zirveye yüksel.",
+          en:"Build your castle, raise an army of infantry, archers and cavalry, level up your heroes and rise to the top of the kingdom."}},
+];
+
+/* ======= METİNLER ======= */
+const T = {
+  tr:{navGames:"Oyunlar",navAbout:"Hakkımızda",navContact:"İletişim",
+      heroTitle:"Oynaması kolay, <b>bırakması zor</b> oyunlar",
+      heroText:"TuncerStudio Games, mobil için bulmaca, strateji ve eğlenceli oyunlar geliştiren bağımsız bir oyun stüdyosu.",
+      heroBtn:"Oyunlarımızı keşfet",heroBtn2:"Google Play sayfamız",
+      statGames:"Oyun",statLive:"Google Play'de yayında",statLang:"Dile kadar destek",
+      gamesTitle:"Oyunlarımız",gamesSub:"Yayında olanları hemen indir, yakında geleceklere göz at.",
+      live:"YAYINDA",soon:"YAKINDA",langs:"dil",get:"Şimdi indir",soonBtn:"Çok yakında Google Play'de",privacy:"Gizlilik politikası",
+      aboutTitle:"Hakkımızda",
+      about1:"TuncerStudio Games olarak herkesin keyifle oynayabileceği, adil ve özenle hazırlanmış oyunlar yapıyoruz.",
+      about2:"Oyunlarımız birçok dilde, dünyanın her yerindeki oyunculara ulaşıyor. Her güncellemede oyuncularımızdan gelen geri bildirimleri dikkate alıyoruz.",
+      contactTitle:"Destek ve iletişim",contactText:"Bir sorun mu yaşadın, önerin mi var? Bize e-posta gönder, en kısa sürede dönüş yapalım."},
+  en:{navGames:"Games",navAbout:"About",navContact:"Contact",
+      heroTitle:"Easy to play, <b>hard to put down</b>",
+      heroText:"TuncerStudio Games is an independent studio making puzzle, strategy and fun games for mobile.",
+      heroBtn:"Explore our games",heroBtn2:"Our Google Play page",
+      statGames:"Games",statLive:"Live on Google Play",statLang:"Languages supported",
+      gamesTitle:"Our Games",gamesSub:"Download the live ones now, and take a peek at what's coming next.",
+      live:"LIVE",soon:"COMING SOON",langs:"languages",get:"Get it on",soonBtn:"Coming soon to Google Play",privacy:"Privacy policy",
+      aboutTitle:"About Us",
+      about1:"At TuncerStudio Games we make fair, carefully crafted games that everyone can enjoy.",
+      about2:"Our games are available in many languages and reach players all over the world. We listen to player feedback with every update.",
+      contactTitle:"Support & contact",contactText:"Having an issue or got a suggestion? Send us an email and we'll get back to you as soon as possible."}
+};
+
+const PLAY_ICON = '<svg viewBox="0 0 24 24"><path fill="#34A853" d="M3.6 1.8 13.8 12 3.6 22.2c-.4-.2-.6-.7-.6-1.2V3c0-.5.2-1 .6-1.2z"/><path fill="#FBBC04" d="m17.2 8.6-3.4 3.4 3.4 3.4 3.9-2.2c.9-.5.9-1.9 0-2.4z"/><path fill="#4285F4" d="M3.6 1.8c.3-.2.8-.2 1.2 0l12.4 6.8-3.4 3.4z"/><path fill="#EA4335" d="m13.8 12 3.4 3.4-12.4 6.8c-.4.2-.9.2-1.2 0z"/></svg>';
+
+function render(lang){
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i]").forEach(el => el.innerHTML = t[el.dataset.i]);
+  document.querySelectorAll(".lang button").forEach(b => b.classList.toggle("on", b.dataset.l === lang));
+
+  document.getElementById("grid").innerHTML = GAMES.map(g => `
+    <article class="game">
+      <div class="cover" style="background:${g.bg}">
+        <span class="badge ${g.live ? "live" : "soon"}">${g.live ? t.live : t.soon}</span>${g.icon}
+      </div>
+      <div class="body">
+        <h3>${g.name}</h3>
+        <div class="genre">${g.genre[lang]}</div>
+        <p>${g.desc[lang]}</p>
+        <div class="meta"><span>Android</span><span>${g.langs} ${t.langs}</span></div>
+        <div class="actions">
+          ${g.live
+            ? `<a class="play" href="${g.play}" target="_blank" rel="noopener">${PLAY_ICON}<span><small>${t.get}</small><b>Google Play</b></span></a>`
+            : `<span class="soon-btn">${t.soonBtn}</span>`}
+          ${g.privacy ? `<a class="privacy" href="${g.privacy}" target="_blank" rel="noopener">${t.privacy}</a>` : ""}
+        </div>
+      </div>
+    </article>`).join("");
+
+  document.getElementById("footLinks").innerHTML = GAMES.filter(g => g.privacy)
+    .map(g => `<a href="${g.privacy}" target="_blank" rel="noopener">${g.name.split(":")[0]} · ${t.privacy}</a>`).join("");
+
+  try { localStorage.setItem("lang", lang); } catch(e) {}
+}
+
+let saved = null;
+try { saved = localStorage.getItem("lang"); } catch(e) {}
+const start = saved || ((navigator.language || "tr").toLowerCase().startsWith("tr") ? "tr" : "en");
+document.querySelectorAll(".lang button").forEach(b => b.onclick = () => render(b.dataset.l));
+document.getElementById("yr").textContent = new Date().getFullYear();
+render(start);
+</script>
+</body>
+</html>
