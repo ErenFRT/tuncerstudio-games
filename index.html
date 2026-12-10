@@ -341,7 +341,7 @@ const T = {
 const PLAY_ICON = '<svg viewBox="0 0 24 24"><path fill="#34A853" d="M3.6 1.8 13.8 12 3.6 22.2c-.4-.2-.6-.7-.6-1.2V3c0-.5.2-1 .6-1.2z"/><path fill="#FBBC04" d="m17.2 8.6-3.4 3.4 3.4 3.4 3.9-2.2c.9-.5.9-1.9 0-2.4z"/><path fill="#4285F4" d="M3.6 1.8c.3-.2.8-.2 1.2 0l12.4 6.8-3.4 3.4z"/><path fill="#EA4335" d="m13.8 12 3.4 3.4-12.4 6.8c-.4.2-.9.2-1.2 0z"/></svg>';
 
 /* Girişte yüzen simgeler: [oyun sırası, sol%, üst%, boyut px, eğim] */
-const FLOAT = [[0,6,4,150,-8],[3,52,0,128,7],[2,72,40,118,-5],[1,8,56,112,6],[4,38,36,160,-3],[5,56,70,132,5]];
+const FLOAT = [[0,6,4,150,-8],[3,52,0,128,7],[2,72,40,118,-5],[1,8,56,112,6],[4,38,36,160,-3],[5,56,70,132,5]].filter(f=>f[0]<GAMES.length);
 document.getElementById("icons").innerHTML = FLOAT.map(([i,l,t,s,r],k)=>{
   const g=GAMES[i];
   return `<div class="ic ${g.contain?'castle':''}" style="left:${l}%;top:${t}%;width:${s}px;height:${s}px;--r:${r}deg;animation-delay:${-k*0.9}s"><img src="${g.img}" alt="${g.name}"></div>`;
