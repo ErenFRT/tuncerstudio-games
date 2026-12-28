@@ -230,6 +230,7 @@
       <span class="feat-tag" data-i="soonTag"></span>
       <h3 data-i="soonTitle"></h3>
       <p data-i="soonText"></p>
+      <a class="gp" id="soonGp" target="_blank" rel="noopener" style="margin-top:20px;border:1px solid rgba(255,255,255,.35)"></a>
     </div>
   </div>
 </div>
@@ -314,8 +315,8 @@ const T = {
       gamesTitle:"Oyunlarımız",gamesSub:"Yayında olanları hemen indir, yakında geleceklere göz at.",
       tabAll:"Tümü",tabLive:"Yayında",tabSoon:"Yakında",
       live:"YAYINDA",soon:"YAKINDA",langs:"dil",get:"Şimdi indir",soonBtn:"Çok yakında 🚀",privacy:"Gizlilik",
-      soonTag:"🚪 YAKINDA",soonTitle:"Nope Door geliyor!",
-      soonText:"Kapıya dokunmak bu kadar zor olmamalıydı. Kaçan, laf sokan ve seni trolleyen bir kapıya hazır ol.",
+      soonTag:"🚪 YAYINDA",soonTitle:"Nope Door yayında!",
+      soonText:"Kapıya dokunmak bu kadar zor olmamalıydı. Kaçan, laf sokan ve seni trolleyen kapıyı şimdi indir.",
       aboutTitle:"Hakkımızda",
       about1:"TuncerStudio Games olarak herkesin keyifle oynayabileceği, adil ve özenle hazırlanmış oyunlar yapıyoruz.",
       about2:"Oyunlarımız birçok dilde, dünyanın her yerindeki oyunculara ulaşıyor. Her güncellemede oyuncularımızın geri bildirimlerini dikkate alıyoruz.",
@@ -333,8 +334,8 @@ const T = {
       gamesTitle:"Our Games",gamesSub:"Download the live ones now, and peek at what's coming next.",
       tabAll:"All",tabLive:"Live",tabSoon:"Coming soon",
       live:"LIVE",soon:"COMING SOON",langs:"languages",get:"Get it on",soonBtn:"Coming soon 🚀",privacy:"Privacy",
-      soonTag:"🚪 COMING SOON",soonTitle:"Nope Door is coming!",
-      soonText:"Touching a door shouldn't be this hard. Get ready for a door that runs, talks back and trolls you.",
+      soonTag:"🚪 OUT NOW",soonTitle:"Nope Door is out now!",
+      soonText:"Touching a door shouldn't be this hard. Download the door that runs, talks back and trolls you.",
       aboutTitle:"About Us",
       about1:"At TuncerStudio Games we make fair, carefully crafted games that everyone can enjoy.",
       about2:"Our games are available in many languages and reach players all over the world. We listen to player feedback with every update.",
@@ -364,6 +365,8 @@ function render(){
   document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===lang));
   document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.f===filter));
   document.getElementById("featGp").innerHTML=gpBtn(t);
+  const nd=GAMES.find(g=>g.name==="Nope Door");
+  if(nd){const sg=document.getElementById("soonGp");sg.innerHTML=gpBtn(t);sg.href=nd.play;}
 
   const list=GAMES.filter(g=>filter==="all"||(filter==="live")===g.live);
   document.getElementById("grid").innerHTML=list.map(g=>`
